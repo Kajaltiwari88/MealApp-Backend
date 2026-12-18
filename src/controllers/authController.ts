@@ -37,16 +37,18 @@ export const signup = async (req: Request, res: Response) => {
     try {
       await sendEmail(email, otp);
     } catch (emailError) {
-      res.status(500).json({
+      console.error("EMAIL ERROR:", emailError);
+
+      return res.status(500).json({
         message: "Could not send otp!",
       });
     }
-    res.status(201).json({
+    return res.status(201).json({
       message: "Signup successful. OTP sent to email.",
       email,
     });
   } catch (error) {
-    res.status(500).json({
+    return res.status(500).json({
       message: "Signup failed!",
       error,
     });
